@@ -1,0 +1,276 @@
+[
+  {
+    "kind": "research",
+    "title": "Finding network attacks with ten features",
+    "context": "Improved cloud-based intrusion detection using mutual information feature selection and random forest. With Darshan K, Adarsh S and Kavitha P.",
+    "summary": "An earlier study picked its two input features by looking at charts. We replaced that step with mutual information, which scores every feature by how much it tells you about an attack, and kept the top ten.",
+    "points": [
+      "Accuracy on NSL-KDD rose from 97.05% to 99.35% against our re-implemented baseline.",
+      "In 5-fold cross-validation, ten features reached 99.80%, close to the 99.89% from using all of them.",
+      "These are random-split results. Testing on unseen attack types and live traffic is the next step."
+    ],
+    "stack": [
+      "Random forest",
+      "Decision tree",
+      "SVM",
+      "Mutual information",
+      "NSL-KDD",
+      "BoT-IoT"
+    ],
+    "figure": {
+      "type": "bars",
+      "caption": "Mutual information score of the ten features we kept",
+      "rows": [
+        {
+          "label": "src_bytes",
+          "value": 0.5422
+        },
+        {
+          "label": "dst_bytes",
+          "value": 0.436
+        },
+        {
+          "label": "same_srv_rate",
+          "value": 0.3276
+        },
+        {
+          "label": "flag_SF",
+          "value": 0.3226
+        },
+        {
+          "label": "diff_srv_rate",
+          "value": 0.3208
+        },
+        {
+          "label": "dst_host_srv_count",
+          "value": 0.3039
+        },
+        {
+          "label": "dst_host_same_srv_rate",
+          "value": 0.2781
+        },
+        {
+          "label": "logged_in",
+          "value": 0.2635
+        },
+        {
+          "label": "dst_host_diff_srv_rate",
+          "value": 0.2585
+        },
+        {
+          "label": "dst_host_serror_rate",
+          "value": 0.2377
+        }
+      ],
+      "images": [
+        {
+          "src": "/papers/ids-classifiers.webp",
+          "caption": "All six models we compared, from the paper",
+          "alt": "Bar chart of accuracy, precision and recall for six models. Random forest with mutual information scores highest."
+        },
+        {
+          "src": "/papers/ids-correlation.webp",
+          "caption": "How the ten chosen features relate to each other",
+          "alt": "Correlation heatmap of the ten selected NSL-KDD features"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "research",
+    "title": "A fitness coach that tracks how you feel",
+    "context": "A dynamic Bayesian network-guided LLM framework for adaptive multi-session physical activity coaching. With Aishwarya Periyakaruppan, Prathiksa and Rahul Reddy.",
+    "summary": "Chat-based coaches remember what you said, but not how your motivation and fatigue are changing. We track both as probabilities from one session to the next and give them to the language model along with your activity.",
+    "points": [
+      "An LSTM recognises 12 activities from wearable sensors, with 82.14% mean accuracy on people it had not seen.",
+      "Our version scored highest in six of seven test scenarios, across 105 responses.",
+      "The scenarios were simulated and an automated judge gave the scores, so a study with real users comes next."
+    ],
+    "stack": [
+      "Dynamic Bayesian network",
+      "LSTM",
+      "LLM",
+      "MHEALTH",
+      "Friedman and Wilcoxon tests"
+    ],
+    "figure": {
+      "type": "scale",
+      "caption": "Average coaching score, from 1 to 5",
+      "min": 1,
+      "max": 5,
+      "rows": [
+        {
+          "label": "Current session only",
+          "value": 4.131
+        },
+        {
+          "label": "With chat history",
+          "value": 4.531
+        },
+        {
+          "label": "With our tracked state",
+          "value": 4.737,
+          "ours": true
+        }
+      ],
+      "images": [
+        {
+          "src": "/papers/coach-network.webp",
+          "caption": "How motivation and fatigue carry over between sessions",
+          "alt": "Diagram of the dynamic Bayesian network across three sessions, with motivation and fatigue as hidden states"
+        },
+        {
+          "src": "/papers/coach-scenarios.webp",
+          "caption": "Scores in each of the seven test scenarios",
+          "alt": "Bar chart of the mean score of three coaching approaches in seven scenarios"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "project",
+    "title": "AuditPulse",
+    "context": "NitroStack.ai Hackathon, July 2026, with team CodeCrafters",
+    "summary": "A multi-agent governance platform, built on the Model Context Protocol, that audits what AI agents do in real time.",
+    "points": [
+      "Continuous audit: agents check IAM security, telemetry and billing for anomalies.",
+      "Controlled access: roles are dynamic and backed by two-factor authentication.",
+      "Privacy by default: personal information is redacted automatically, with interactive React dashboards for review."
+    ],
+    "stack": [
+      "NitroStack",
+      "MCP",
+      "TypeScript",
+      "Python",
+      "React"
+    ],
+    "figure": {
+      "type": "image",
+      "src": "/nitrostack-certificate.webp",
+      "href": "/nitrostack-certificate.pdf",
+      "alt": "Certificate of participation for Arvindh Raj R K, team CodeCrafters, Amrita University Coimbatore Hackathon, 25 and 26 July 2026",
+      "caption": "Certificate of participation. Open the PDF"
+    }
+  },
+  {
+    "kind": "project",
+    "title": "LoRa sensor network",
+    "context": "Networking project",
+    "summary": "A wide-area sensor network built on LoRa radio: long-range, low-power sensors talking across campus. We designed and completed it as a networking project, and it earned strong recognition at the university.",
+    "points": [
+      "Long-range, low-power radio links.",
+      "Sensor nodes reporting to a gateway."
+    ],
+    "stack": [
+      "LoRa",
+      "LoRaWAN",
+      "Embedded"
+    ],
+    "figure": {
+      "type": "lora",
+      "caption": "Illustration of sensors reporting to one gateway"
+    }
+  },
+  {
+    "kind": "project",
+    "title": "DDoS detection with a neural network",
+    "context": "Mini project with Darshan K and Rahul Reddy",
+    "summary": "We studied a 2024 paper by Najar and Naik that sorts network traffic into normal use and ten kinds of DDoS attack, then built its baseline CNN on a sample of the CICDDoS2019 data.",
+    "points": [
+      "The paper reports 96.82% accuracy across 11 classes. That is its result, and our target to test against.",
+      "We found that it fits scaling and PCA before splitting the data, which can leak test information into training.",
+      "Planned next: a leak-free pipeline, attention layers, and explanations an analyst can check."
+    ],
+    "stack": [
+      "CNN",
+      "PCA",
+      "CICDDoS2019"
+    ],
+    "figure": {
+      "type": "network",
+      "caption": "The network from the paper, layer by layer",
+      "rows": [
+        {
+          "label": "Raw",
+          "value": 88
+        },
+        {
+          "label": "No IDs",
+          "value": 80
+        },
+        {
+          "label": "No fixed values",
+          "value": 68
+        },
+        {
+          "label": "No copies",
+          "value": 62
+        },
+        {
+          "label": "Useful only",
+          "value": 49
+        },
+        {
+          "label": "Varied only",
+          "value": 43
+        },
+        {
+          "label": "PCA",
+          "value": 10
+        }
+      ]
+    }
+  },
+  {
+    "kind": "project",
+    "title": "What drives a company's revenue",
+    "context": "Regression analysis of corporate annual revenue",
+    "summary": "Starting from twelve business metrics, we tested which ones really explain annual revenue. Three do most of the work: active clients, enterprise deals won, and whether the company sells globally.",
+    "points": [
+      "The full model explains 91.8% of the variation in revenue. The three-metric model explains 88.7%.",
+      "Headcount, payroll and R&D spend were not significant once the other metrics were included.",
+      "Linear regression also beat random forest, gradient boosting and XGBoost, with an R² of 0.903."
+    ],
+    "stack": [
+      "Multiple regression",
+      "Polynomial regression",
+      "T and F tests",
+      "XGBoost"
+    ],
+    "figure": {
+      "type": "metrics",
+      "caption": "Metrics used, and the share of revenue variation explained (R²)",
+      "total": 12,
+      "rows": [
+        {
+          "label": "All metrics",
+          "value": 12,
+          "result": "91.8%"
+        },
+        {
+          "label": "Significant only",
+          "value": 7,
+          "result": "91.7%"
+        },
+        {
+          "label": "Top three",
+          "value": 3,
+          "result": "88.7%",
+          "ours": true
+        }
+      ],
+      "images": [
+        {
+          "src": "/papers/revenue-scatter.webp",
+          "caption": "Active clients track revenue. Marketing, payroll and R&D barely do",
+          "alt": "Four scatter plots against annual revenue: marketing spend, payroll costs, R&D spend and total active clients"
+        },
+        {
+          "src": "/papers/revenue-correlation.webp",
+          "caption": "Correlation between revenue and every metric",
+          "alt": "Correlation matrix of annual revenue and the twelve business metrics"
+        }
+      ]
+    }
+  }
+]
